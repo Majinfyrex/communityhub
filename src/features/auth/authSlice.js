@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import { apiPost } from '../../services/api'
+import { apiGet, apiPost } from '../../services/api'
 
 // au démarrage on récupère l'utilisateur déjà connecté (s'il y en a un)
 function getSavedUser() {
@@ -32,6 +32,13 @@ export const logout = createAsyncThunk('auth/logout', async () => {
   localStorage.removeItem('user')
 })
 
+// recharge le profil depuis l'api (par exemple après le passage premium)
+export const fetchMe = createAsyncThunk('auth/fetchMe', async () => {
+  const data = await apiGet('/users/me.php')
+  localStorage.setItem('user', JSON.stringify(data.user))
+  return data.user
+})
+
 const authSlice = createSlice({
   name: 'auth',
   initialState: {
@@ -47,6 +54,9 @@ const authSlice = createSlice({
     builder.addCase(logout.fulfilled, (state) => {
       state.user = null
       state.token = null
+    })
+    builder.addCase(fetchMe.fulfilled, (state, action) => {
+      state.user = action.payload
     })
   },
 })

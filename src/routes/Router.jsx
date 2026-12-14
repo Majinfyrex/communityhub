@@ -6,6 +6,7 @@ import LoginPage from '../pages/LoginPage'
 import RegisterPage from '../pages/RegisterPage'
 import ContactPage from '../pages/ContactPage'
 import DashboardPage from '../pages/DashboardPage'
+import PremiumPage from '../pages/PremiumPage'
 import NotFoundPage from '../pages/NotFoundPage'
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
         {/* pages accessibles seulement si on est connecté */}
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/premium" element={<PremiumPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
