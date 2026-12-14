@@ -54,6 +54,15 @@ function DashboardPage() {
         </Card.Body>
       </Card>
 
+      {user.is_premium && (
+        <Card>
+          <Card.Body>
+            <Card.Title>Mon espace premium</Card.Title>
+            <Button as={Link} to="/my-skills" variant="outline-primary">Mes compétences</Button>
+          </Card.Body>
+        </Card>
+      )}
+
       {!user.is_premium && (
         <Card border="warning">
           <Card.Body>

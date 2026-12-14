@@ -1,12 +1,14 @@
 import { Routes, Route } from 'react-router-dom'
 import AppLayout from '../components/layout/AppLayout'
 import ProtectedRoute from './ProtectedRoute'
+import PremiumRoute from './PremiumRoute'
 import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
 import RegisterPage from '../pages/RegisterPage'
 import ContactPage from '../pages/ContactPage'
 import DashboardPage from '../pages/DashboardPage'
 import PremiumPage from '../pages/PremiumPage'
+import MySkillPage from '../pages/MySkillPage'
 import NotFoundPage from '../pages/NotFoundPage'
 
 function Router() {
@@ -22,6 +24,11 @@ function Router() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/premium" element={<PremiumPage />} />
+
+          {/* pages réservées aux membres premium */}
+          <Route element={<PremiumRoute />}>
+            <Route path="/my-skills" element={<MySkillPage />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
