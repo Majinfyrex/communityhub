@@ -21,7 +21,7 @@ function LoginPage() {
     setError('')
     try {
       await dispatch(login(values)).unwrap()
-      navigate('/')
+      navigate('/dashboard')
     } catch (err) {
       setError(err.message)
     }

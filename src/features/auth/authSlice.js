@@ -21,6 +21,17 @@ export const login = createAsyncThunk('auth/login', async (values) => {
   return data
 })
 
+export const logout = createAsyncThunk('auth/logout', async () => {
+  // même si l'appel à l'api échoue on déconnecte quand même en local
+  try {
+    await apiPost('/auth/logout.php')
+  } catch (error) {
+    console.error(error)
+  }
+  localStorage.removeItem('token')
+  localStorage.removeItem('user')
+})
+
 const authSlice = createSlice({
   name: 'auth',
   initialState: {
@@ -32,6 +43,10 @@ const authSlice = createSlice({
     builder.addCase(login.fulfilled, (state, action) => {
       state.user = action.payload.user
       state.token = action.payload.token
+    })
+    builder.addCase(logout.fulfilled, (state) => {
+      state.user = null
+      state.token = null
     })
   },
 })
