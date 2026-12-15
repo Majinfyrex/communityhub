@@ -9,6 +9,7 @@ import ContactPage from '../pages/ContactPage'
 import DashboardPage from '../pages/DashboardPage'
 import PremiumPage from '../pages/PremiumPage'
 import MySkillPage from '../pages/MySkillPage'
+import ContactsPage from '../pages/ContactsPage'
 import NotFoundPage from '../pages/NotFoundPage'
 
 function Router() {
@@ -28,6 +29,7 @@ function Router() {
           {/* pages réservées aux membres premium */}
           <Route element={<PremiumRoute />}>
             <Route path="/my-skills" element={<MySkillPage />} />
+            <Route path="/contacts" element={<ContactsPage />} />
           </Route>
         </Route>
 

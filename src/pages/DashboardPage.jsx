@@ -58,7 +58,8 @@ function DashboardPage() {
         <Card>
           <Card.Body>
             <Card.Title>Mon espace premium</Card.Title>
-            <Button as={Link} to="/my-skills" variant="outline-primary">Mes compétences</Button>
+            <Button as={Link} to="/my-skills" variant="outline-primary" className="me-2">Mes compétences</Button>
+            <Button as={Link} to="/contacts" variant="outline-primary">Mes contacts</Button>
           </Card.Body>
         </Card>
       )}
