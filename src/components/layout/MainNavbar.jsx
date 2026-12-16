@@ -21,6 +21,7 @@ function MainNavbar() {
         <Navbar.Collapse id="main-navbar">
           <Nav className="me-auto">
             <Nav.Link as={NavLink} to="/" end>Accueil</Nav.Link>
+            <Nav.Link as={NavLink} to="/events">Événements</Nav.Link>
             {user && <Nav.Link as={NavLink} to="/dashboard">Dashboard</Nav.Link>}
             <Nav.Link as={NavLink} to="/contact">Contact</Nav.Link>
           </Nav>
