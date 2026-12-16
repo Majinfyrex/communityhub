@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Badge, Card } from 'react-bootstrap'
 
 function EventCard({ event }) {
@@ -17,7 +18,12 @@ function EventCard({ event }) {
           <Badge bg="primary" className="me-2">{event.category_name}</Badge>
           <Badge bg="secondary">{event.event_type === 'distanciel' ? 'Distanciel' : 'Présentiel'}</Badge>
         </div>
-        <Card.Title>{event.name}</Card.Title>
+        {/* stretched-link rend toute la carte cliquable */}
+        <Card.Title>
+          <Link to={'/events/' + event.id} className="stretched-link text-reset text-decoration-none">
+            {event.name}
+          </Link>
+        </Card.Title>
         <p className="mb-1">Le {new Date(event.start_date).toLocaleDateString('fr-FR')}</p>
         <p className="mb-0 text-muted">Par {event.organizer_pseudo}</p>
       </Card.Body>

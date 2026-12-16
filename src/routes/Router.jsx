@@ -15,6 +15,7 @@ import MessagesPage from '../pages/MessagesPage'
 import CategoriesPage from '../pages/CategoriesPage'
 import CreateEventPage from '../pages/CreateEventPage'
 import EventsPage from '../pages/EventsPage'
+import EventDetailsPage from '../pages/EventDetailsPage'
 import NotFoundPage from '../pages/NotFoundPage'
 
 function Router() {
@@ -26,6 +27,7 @@ function Router() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/events" element={<EventsPage />} />
+        <Route path="/events/:id" element={<EventDetailsPage />} />
 
         {/* pages accessibles seulement si on est connecté */}
         <Route element={<ProtectedRoute />}>
