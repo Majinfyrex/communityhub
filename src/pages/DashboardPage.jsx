@@ -24,7 +24,7 @@ function DashboardPage() {
     <>
       <h1 className="h3 mb-4">Dashboard</h1>
 
-      {/* message envoyé par la page premium */}
+      {/* message envoyé par une autre page (premium, événement) */}
       {location.state?.message && <Alert variant="success">{location.state.message}</Alert>}
 
       <Card className="mb-4">
@@ -58,9 +58,12 @@ function DashboardPage() {
         <Card>
           <Card.Body>
             <Card.Title>Mon espace premium</Card.Title>
-            <Button as={Link} to="/my-skills" variant="outline-primary" className="me-2">Mes compétences</Button>
-            <Button as={Link} to="/contacts" variant="outline-primary" className="me-2">Mes contacts</Button>
-            <Button as={Link} to="/messages" variant="outline-primary">Mes messages</Button>
+            <div className="d-flex flex-wrap gap-2">
+              <Button as={Link} to="/my-skills" variant="outline-primary">Mes compétences</Button>
+              <Button as={Link} to="/contacts" variant="outline-primary">Mes contacts</Button>
+              <Button as={Link} to="/messages" variant="outline-primary">Mes messages</Button>
+              <Button as={Link} to="/events/create" variant="outline-primary">Proposer un événement</Button>
+            </div>
           </Card.Body>
         </Card>
       )}

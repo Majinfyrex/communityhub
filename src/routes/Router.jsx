@@ -13,6 +13,7 @@ import MySkillPage from '../pages/MySkillPage'
 import ContactsPage from '../pages/ContactsPage'
 import MessagesPage from '../pages/MessagesPage'
 import CategoriesPage from '../pages/CategoriesPage'
+import CreateEventPage from '../pages/CreateEventPage'
 import NotFoundPage from '../pages/NotFoundPage'
 
 function Router() {
@@ -34,6 +35,7 @@ function Router() {
             <Route path="/my-skills" element={<MySkillPage />} />
             <Route path="/contacts" element={<ContactsPage />} />
             <Route path="/messages" element={<MessagesPage />} />
+            <Route path="/events/create" element={<CreateEventPage />} />
           </Route>
 
           {/* pages réservées à l'admin */}
