@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link, useParams } from 'react-router-dom'
 import { Alert, Badge, Button, Card, Col, Image, Row, Spinner } from 'react-bootstrap'
 import { fetchEvent, registerToEvent } from '../features/events/eventsSlice'
+import EventMessages from '../components/events/EventMessages'
 
 function formatDate(date) {
   return new Date(date).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
@@ -100,6 +101,8 @@ function EventDetailsPage() {
           </Card>
         </Col>
       </Row>
+
+      <EventMessages eventId={event.id} />
     </>
   )
 }

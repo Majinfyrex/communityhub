@@ -8,9 +8,9 @@ export const fetchEvents = createAsyncThunk('events/fetchEvents', async (filters
   return data.events
 })
 
+// l'api renvoie l'événement et ses messages
 export const fetchEvent = createAsyncThunk('events/fetchEvent', async (id) => {
-  const data = await apiGet('/events/show.php?id=' + id)
-  return data.event
+  return await apiGet('/events/show.php?id=' + id)
 })
 
 export const registerToEvent = createAsyncThunk('events/registerToEvent', async (values, { dispatch }) => {
@@ -19,11 +19,17 @@ export const registerToEvent = createAsyncThunk('events/registerToEvent', async 
   dispatch(fetchEvent(values.event_id))
 })
 
+export const addEventMessage = createAsyncThunk('events/addEventMessage', async (values, { dispatch }) => {
+  await apiPost('/events/message.php', values)
+  dispatch(fetchEvent(values.event_id))
+})
+
 const eventsSlice = createSlice({
   name: 'events',
   initialState: {
     list: [],
     current: null,
+    messages: [],
     loading: false,
     error: null,
   },
@@ -41,13 +47,16 @@ const eventsSlice = createSlice({
       state.loading = false
       state.error = action.error.message
     })
-    // on vide l'ancien événement pour ne pas l'afficher pendant le chargement
-    builder.addCase(fetchEvent.pending, (state) => {
-      state.current = null
+    builder.addCase(fetchEvent.pending, (state, action) => {
+      // si on change d'événement on vide l'ancien pour ne pas l'afficher pendant le chargement
+      if (state.current?.id !== Number(action.meta.arg)) {
+        state.current = null
+      }
       state.error = null
     })
     builder.addCase(fetchEvent.fulfilled, (state, action) => {
-      state.current = action.payload
+      state.current = action.payload.event
+      state.messages = action.payload.messages
     })
     builder.addCase(fetchEvent.rejected, (state, action) => {
       state.error = action.error.message
