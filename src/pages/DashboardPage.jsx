@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Alert, Badge, Button, Card, Col, Image, Row } from 'react-bootstrap'
 import { fetchMe } from '../features/auth/authSlice'
 import MyEvents from '../components/events/MyEvents'
+import MyStats from '../components/events/MyStats'
 
 const STATUS_LABELS = {
   1: 'Utilisateur',
@@ -54,6 +55,8 @@ function DashboardPage() {
           </p>
         </Card.Body>
       </Card>
+
+      {user.is_premium && <MyStats />}
 
       {user.is_premium && (
         <Card>
