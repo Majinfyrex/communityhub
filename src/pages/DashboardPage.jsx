@@ -76,6 +76,15 @@ function DashboardPage() {
           </Card.Body>
         </Card>
       )}
+
+      {user.user_status_id === 3 && (
+        <Card className="mt-4">
+          <Card.Body>
+            <Card.Title>Administration</Card.Title>
+            <Button as={Link} to="/categories" variant="outline-primary">Catégories</Button>
+          </Card.Body>
+        </Card>
+      )}
     </>
   )
 }

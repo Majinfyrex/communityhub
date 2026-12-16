@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import AppLayout from '../components/layout/AppLayout'
 import ProtectedRoute from './ProtectedRoute'
 import PremiumRoute from './PremiumRoute'
+import AdminRoute from './AdminRoute'
 import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
 import RegisterPage from '../pages/RegisterPage'
@@ -11,6 +12,7 @@ import PremiumPage from '../pages/PremiumPage'
 import MySkillPage from '../pages/MySkillPage'
 import ContactsPage from '../pages/ContactsPage'
 import MessagesPage from '../pages/MessagesPage'
+import CategoriesPage from '../pages/CategoriesPage'
 import NotFoundPage from '../pages/NotFoundPage'
 
 function Router() {
@@ -32,6 +34,11 @@ function Router() {
             <Route path="/my-skills" element={<MySkillPage />} />
             <Route path="/contacts" element={<ContactsPage />} />
             <Route path="/messages" element={<MessagesPage />} />
+          </Route>
+
+          {/* pages réservées à l'admin */}
+          <Route element={<AdminRoute />}>
+            <Route path="/categories" element={<CategoriesPage />} />
           </Route>
         </Route>
 
