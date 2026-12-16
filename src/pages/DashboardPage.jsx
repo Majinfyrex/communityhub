@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link, useLocation } from 'react-router-dom'
 import { Alert, Badge, Button, Card, Col, Image, Row } from 'react-bootstrap'
 import { fetchMe } from '../features/auth/authSlice'
+import MyEvents from '../components/events/MyEvents'
 
 const STATUS_LABELS = {
   1: 'Utilisateur',
@@ -79,6 +80,8 @@ function DashboardPage() {
           </Card.Body>
         </Card>
       )}
+
+      {user.is_premium && <MyEvents />}
 
       {user.user_status_id === 3 && (
         <Card className="mt-4">

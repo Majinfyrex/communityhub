@@ -24,12 +24,33 @@ export const addEventMessage = createAsyncThunk('events/addEventMessage', async 
   dispatch(fetchEvent(values.event_id))
 })
 
+// les 4 listes du dashboard : mes inscriptions et mes événements, en cours et passés
+export const fetchMyEvents = createAsyncThunk('events/fetchMyEvents', async (userId) => {
+  const registered = '/events/index.php?registered_user_id=' + userId
+  const created = '/events/index.php?creator_id=' + userId
+
+  const [registeredUpcoming, registeredPast, createdUpcoming, createdPast] = await Promise.all([
+    apiGet(registered + '&date_filter=upcoming'),
+    apiGet(registered + '&date_filter=past'),
+    apiGet(created + '&date_filter=upcoming'),
+    apiGet(created + '&date_filter=past'),
+  ])
+
+  return {
+    registeredUpcoming: registeredUpcoming.events,
+    registeredPast: registeredPast.events,
+    createdUpcoming: createdUpcoming.events,
+    createdPast: createdPast.events,
+  }
+})
+
 const eventsSlice = createSlice({
   name: 'events',
   initialState: {
     list: [],
     current: null,
     messages: [],
+    myEvents: null,
     loading: false,
     error: null,
   },
@@ -59,6 +80,15 @@ const eventsSlice = createSlice({
       state.messages = action.payload.messages
     })
     builder.addCase(fetchEvent.rejected, (state, action) => {
+      state.error = action.error.message
+    })
+    builder.addCase(fetchMyEvents.pending, (state) => {
+      state.error = null
+    })
+    builder.addCase(fetchMyEvents.fulfilled, (state, action) => {
+      state.myEvents = action.payload
+    })
+    builder.addCase(fetchMyEvents.rejected, (state, action) => {
       state.error = action.error.message
     })
   },
